@@ -1,0 +1,283 @@
+// AvalancheNutrition.jsx
+// Single-file React component (Tailwind CSS required)
+// Usage:
+// - Add Tailwind to your project (Vite/CRA/Next.js)
+// - Drop this component into a page and import it
+// - Replace placeholder images/text with your real content
+
+import React, { useState, useEffect } from "react";
+
+const productsSample = [
+  {
+    id: 1,
+    name: "Clean Whey Protein",
+    desc: "30g protein — Grass-fed whey, low sugar, no artificial flavors.",
+    price: "$29.99",
+    img: "https://images.unsplash.com/photo-1600195077900-1f4c6b8b5f7d?auto=format&fit=crop&w=800&q=60",
+    badge: "Best Seller",
+  },
+  {
+    id: 2,
+    name: "Green Superfood Powder",
+    desc: "Greens, probiotics, digestive enzymes — daily greens made simple.",
+    price: "$24.99",
+    img: "https://images.unsplash.com/photo-1556228720-0f2f0b7f6f7a?auto=format&fit=crop&w=800&q=60",
+  },
+  {
+    id: 3,
+    name: "Electrolyte Hydration Mix",
+    desc: "Restore electrolytes without added sugar — perfect post-training.",
+    price: "$14.99",
+    img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=60",
+  },
+];
+
+function Nav() {
+  return (
+    <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
+      <div className="flex items-center gap-3">
+        <div className="bg-gradient-to-r from-green-500 to-teal-400 p-2 rounded-md">
+          <span className="sr-only">Avalanche Nutrition</span>
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M2 17l10 5 10-5" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
+        <a href="#home" className="text-xl font-semibold">Avalanche Nutrition</a>
+      </div>
+
+      <div className="hidden md:flex items-center gap-6 text-sm">
+        <a href="#products" className="hover:underline">Products</a>
+        <a href="#about" className="hover:underline">About</a>
+        <a href="#blog" className="hover:underline">Learn</a>
+        <a href="#contact" className="px-4 py-2 bg-emerald-500 text-white rounded-md shadow-sm">Shop</a>
+      </div>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <header id="home" className="bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">Nutrition that fuels your best self.</h1>
+          <p className="mt-4 text-lg text-gray-600">Science-backed supplements, clean ingredients, and clear labeling. Made for athletes, busy parents, and anyone who wants honest nutrition.</p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#products" className="inline-flex items-center px-5 py-3 bg-emerald-600 text-white rounded-md shadow hover:opacity-95">Shop Products</a>
+            <a href="#learn" className="inline-flex items-center px-5 py-3 border border-gray-200 rounded-md">Learn More</a>
+          </div>
+
+          <div className="mt-8 flex items-center gap-6">
+            <div>
+              <strong className="text-2xl">4.9</strong>
+              <div className="text-sm text-gray-500">Customer rating</div>
+            </div>
+            <div>
+              <strong className="text-2xl">20k+</strong>
+              <div className="text-sm text-gray-500">Bottles sold</div>
+            </div>
+          </div>
+        </div>
+
+        <div className="relative">
+          <img src="https://images.unsplash.com/photo-1542445810-6c5a64c8d0ab?auto=format&fit=crop&w=1200&q=60" alt="hero" className="w-full rounded-2xl shadow-lg object-cover max-h-[420px]" loading="lazy" />
+          <div className="absolute -bottom-6 left-6 bg-white p-4 rounded-xl shadow-lg border">
+            <div className="text-sm text-gray-500">Featured</div>
+            <div className="font-medium">Clean Whey — 30g Protein</div>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+function ProductCard({ p }) {
+  return (
+    <article className="bg-white rounded-xl shadow-sm overflow-hidden border">
+      <img src={p.img} alt={p.name} className="w-full h-44 object-cover" loading="lazy" />
+      <div className="p-4">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="text-lg font-semibold">{p.name}</h3>
+          {p.badge && <span className="text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-md">{p.badge}</span>}
+        </div>
+        <p className="mt-2 text-sm text-gray-600">{p.desc}</p>
+        <div className="mt-4 flex items-center justify-between">
+          <div className="text-xl font-bold">{p.price}</div>
+          <button className="px-3 py-2 bg-emerald-600 text-white rounded-md" aria-label={`Add ${p.name} to cart`}>Add</button>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function Products() {
+  return (
+    <section id="products" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div className="flex items-center justify-between">
+        <h2 className="text-2xl font-bold">Featured Products</h2>
+        <a href="#" className="text-sm text-emerald-600 hover:underline">View all</a>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {productsSample.map((p) => <ProductCard key={p.id} p={p} />)}
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="bg-gray-50 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 className="text-2xl font-bold">Our Promise</h2>
+        <p className="mt-4 text-gray-700">Avalanche Nutrition is dedicated to straightforward nutrition: real ingredients, science-backed formulations, and clear labels. We test everything third-party and share our results transparently.</p>
+
+        <dl className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+          <div className="bg-white p-4 rounded-lg shadow-sm">
+            <dt className="font-semibold">Transparent Labels</dt>
+            <dd className="mt-2 text-sm text-gray-600">No fillers, full ingredient disclosure.</dd>
+          </div>
+          <div className="bg-white p-4 rounded-lg shadow-sm">
+            <dt className="font-semibold">Third-Party Tested</dt>
+            <dd className="mt-2 text-sm text-gray-600">Independent lab results available on request.</dd>
+          </div>
+          <div className="bg-white p-4 rounded-lg shadow-sm">
+            <dt className="font-semibold">Satisfaction Guarantee</dt>
+            <dd className="mt-2 text-sm text-gray-600">30-day refund if you’re not happy.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Learn() {
+  return (
+    <section id="learn" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 className="text-2xl font-bold">From our Blog</h2>
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article className="bg-white p-4 rounded-lg shadow-sm">
+          <h3 className="font-semibold">How to read supplement labels</h3>
+          <p className="mt-2 text-sm text-gray-600">Short primer on ingredient order, amounts, and red flags.</p>
+          <a href="#" className="mt-3 inline-block text-emerald-600 text-sm">Read more</a>
+        </article>
+        <article className="bg-white p-4 rounded-lg shadow-sm">
+          <h3 className="font-semibold">Nutrition for recovery</h3>
+          <p className="mt-2 text-sm text-gray-600">What to eat after HIIT and strength training to recover fast.</p>
+          <a href="#" className="mt-3 inline-block text-emerald-600 text-sm">Read more</a>
+        </article>
+        <article className="bg-white p-4 rounded-lg shadow-sm">
+          <h3 className="font-semibold">5 quick recipes with protein powder</h3>
+          <p className="mt-2 text-sm text-gray-600">Easy shakes and snacks that use our line of proteins.</p>
+          <a href="#" className="mt-3 inline-block text-emerald-600 text-sm">Read more</a>
+        </article>
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [status, setStatus] = useState(null);
+
+  const handleChange = (e) => setForm((s) => ({ ...s, [e.target.name]: e.target.value }));
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    // Replace with real API endpoint
+    setStatus("sending");
+    setTimeout(() => setStatus("sent"), 800);
+  };
+
+  return (
+    <section id="contact" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 className="text-2xl font-bold">Get in touch</h2>
+      <p className="mt-2 text-gray-600">Questions about ingredients, bulk orders, or partnerships? Send us a message.</p>
+
+      <form onSubmit={handleSubmit} className="mt-6 grid grid-cols-1 gap-4">
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Name</span>
+          <input name="name" value={form.name} onChange={handleChange} required className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+        </label>
+
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Email</span>
+          <input name="email" type="email" value={form.email} onChange={handleChange} required className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+        </label>
+
+        <label className="block">
+          <span className="text-sm font-medium text-gray-700">Message</span>
+          <textarea name="message" value={form.message} onChange={handleChange} required rows={4} className="mt-1 block w-full rounded-md border-gray-200 shadow-sm p-2" />
+        </label>
+
+        <div>
+          <button type="submit" className="px-4 py-2 bg-emerald-600 text-white rounded-md">Send message</button>
+          {status === "sending" && <span className="ml-3 text-sm text-gray-500">Sending…</span>}
+          {status === "sent" && <span className="ml-3 text-sm text-green-600">Thanks — we received your message.</span>}
+        </div>
+      </form>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="bg-white border-t mt-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row justify-between gap-6">
+        <div>
+          <div className="font-semibold">Avalanche Nutrition</div>
+          <div className="text-sm text-gray-500 mt-1">Quality ingredients. Tested for purity.</div>
+        </div>
+        <div className="flex gap-6">
+          <a href="#" className="text-sm hover:underline">Privacy</a>
+          <a href="#" className="text-sm hover:underline">Terms</a>
+          <a href="#" className="text-sm hover:underline">Contact</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function AvalancheNutritionPage() {
+  // lightweight JSON-LD injection for SEO & product schema
+  useEffect(() => {
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: "Avalanche Nutrition",
+      url: "https://avalanchenutrition.com",
+    };
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.innerHTML = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+    return () => { document.head.removeChild(script); };
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <Nav />
+      <main>
+        <Hero />
+        <Products />
+        <About />
+        <Learn />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+/*
+Implementation notes & next steps:
+- Integrate Tailwind CSS (https://tailwindcss.com/docs/installation). This component uses Tailwind utility classes.
+- Replace placeholder images and text with your real brand assets.
+- Add e-commerce integration: Stripe/Shopify/ShopPay depending on platform.
+- Improve performance: optimize images (WebP), serve from CDN, enable caching.
+- Accessibility: test with Lighthouse and axe; ensure color contrast and focus states.
+- Analytics & A/B testing: add GA4, Hotjar or similar.
+- If you want a static HTML/CSS version or a WordPress theme, tell me and I can generate that.
+*/
